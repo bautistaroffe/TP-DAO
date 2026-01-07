@@ -1,82 +1,36 @@
-# TP-DAO
+TP-DAO – Sistema de Gestión de Reservas de Canchas
+Descripción general
 
-## Estructura
-```plaintext
+Este proyecto corresponde al TP-DAO y consiste en el desarrollo de un sistema de gestión de reservas para un predio deportivo, que permite administrar canchas, usuarios, turnos, reservas, torneos y pagos.
+
+La solución está implementada con una arquitectura en capas, separando claramente la lógica de negocio, el acceso a datos, la capa de servicios y la interfaz de usuario. El backend está desarrollado en Python, mientras que el frontend utiliza React con Vite.
+
+El sistema se ejecuta en entorno local y no contiene datos sensibles.
+
+Arquitectura del proyecto
+
+El repositorio está organizado de la siguiente manera:
+
 reservas-canchas/
 ├── README.md
 ├── .gitignore
 ├── requirements.txt
 ├── .env.example
 │
-├── backend/                          
-│   ├── __init__.py                    
-│   ├── app/                           
-│   │   ├── __init__.py
-│   │   ├── main.py                    # punto de entrada (FastAPI / Flask / Tkinter)
-│   │   │
-│   │   ├── core/                      # ⚙️ configuración general
-│   │   │   ├── __init__.py
-│   │   │   ├── config.py              # manejo de .env, rutas, etc.
-│   │   │   └── db_connection.py       # conexión a sqlite3 (singleton)
-│   │   │
-│   │   ├── bd/                        # 📦 scripts SQL y conexión base
-│   │   │   ├── create_db.py           # crea las tablas (como tu ejemplo)
-│   │   │   ├── seed_data.py           # carga de datos iniciales
-│   │   │   └── bd_ecopark.db          # archivo de base de datos SQLite generado
-│   │   │
-│   │   ├── domain/                    # 🧩 clases de negocio (modelo lógico)
-│   │   │   ├── __init__.py
-│   │   │   ├── cancha.py
-│   │   │   ├── usuario.py
-│   │   │   ├── turno.py
-│   │   │   ├── reserva.py
-│   │   │   ├── torneo.py
-│   │   │   ├── pago.py
-│   │   │   └── servicio_adicional.py
-│   │   │
-│   │   ├── repositories/              # 💾 acceso a datos (CRUD SQLite)
-│   │   │   ├── __init__.py
-│   │   │   ├── base_repo.py           # clase genérica con métodos CRUD
-│   │   │   ├── cancha_repo.py
-│   │   │   ├── usuario_repo.py
-│   │   │   ├── turno_repo.py
-│   │   │   ├── reserva_repo.py
-│   │   │   ├── torneo_repo.py
-│   │   │   └── pago_repo.py
-│   │   │
-│   │   ├── services/                  # 🧠 lógica de negocio / transacciones
-│   │   │   ├── __init__.py
-│   │   │   ├── reserva_service.py     # valida choques de reservas, calcula precios, etc.
-│   │   │   ├── torneo_service.py
-│   │   │   └── reportes_service.py
-│   │   │
-│   │   ├── api/                       # 🌐 capa de endpoints (si es app web)
-│   │   │   ├── __init__.py
-│   │   │   ├── routers/
-│   │   │   │   ├── __init__.py
-│   │   │   │   ├── canchas.py
-│   │   │   │   ├── usuarios.py
-│   │   │   │   ├── turnos.py
-│   │   │   │   ├── reservas.py
-│   │   │   │   ├── torneos.py
-│   │   │   │   ├── pagos.py
-│   │   │   │   └── reportes.py
-│   │   │   └── deps.py                  
-│   │   │
-│   │   ├── validations/               # ✅ validaciones de dominio
-│   │   │   ├── __init__.py
-│   │   │   ├── horarios.py
-│   │   │   └── reglas.py
-│   │   │
-│   │   └── tests/                     # 🧪 pruebas unitarias
-│   │       ├── __init__.py
-│   │       ├── test_abm_basico.py
-│   │       ├── test_reservas.py
-│   │       └── test_reportes.py
-│   │
-│   └── venv/ (opcional)               # entorno virtual local
+├── backend/
+│   ├── app/
+│   │   ├── main.py                    # Punto de entrada del backend
+│   │   ├── core/                      # Configuración general y conexión a base de datos
+│   │   ├── bd/                        # Scripts SQL y base de datos SQLite
+│   │   ├── domain/                    # Modelo de dominio
+│   │   ├── repositories/              # Acceso a datos (CRUD)
+│   │   ├── services/                  # Lógica de negocio
+│   │   ├── api/                       # Endpoints REST
+│   │   ├── validations/               # Reglas y validaciones de dominio
+│   │   └── tests/                     # Pruebas unitarias
+│   └── venv/                          # Entorno virtual (opcional)
 │
-├── frontend/                          # ⚛️ Proyecto NO Python (React, Angular o Flet web)
+├── frontend/
 │   ├── package.json
 │   ├── vite.config.js
 │   ├── src/
@@ -88,27 +42,131 @@ reservas-canchas/
 │   │   └── styles/
 │   └── public/
 │
-└── docs/                              # 📘 documentación (PDFs, diagramas, entregables)
+└── docs/
     ├── modelo_ER.pdf
     ├── diagrama_clases.pdf
     ├── diagrama_casos_uso.pdf
     └── plan_trabajo.md
-```
-## Instrucciones
-Los pasos y requisitos para correr el frontend estan en el README.md dentro de la carptea frontend
-Los pasos para ejecutar el practico son:Instalar: pip install email-validator 
-posicionarse en la raiz y ejecutar:
- python -m uvicorn backend.app.api.api:app --reload
 
-Para probar los routers sin correr el front:
-- correr el back e ir al siguiente link:
+Tecnologías utilizadas
+Backend
+
+Python 3.10+
+
+FastAPI
+
+SQLite
+
+Uvicorn
+
+Arquitectura en capas (Domain, Repository, Service)
+
+Frontend
+
+React
+
+Vite
+
+JavaScript
+
+Bootstrap
+
+date-fns
+
+react-datepicker
+
+Requisitos previos
+
+Antes de ejecutar el proyecto, es necesario contar con:
+
+Python 3.10 o superior
+
+pip
+
+Node.js versión 18 o superior
+
+npm
+
+Verificación de versiones:
+
+python --version
+pip --version
+node -v
+npm -v
+
+Ejecución del backend
+
+Instalar dependencias necesarias:
+
+pip install email-validator
+
+
+Posicionarse en la raíz del proyecto.
+
+Ejecutar el backend con Uvicorn:
+
+python -m uvicorn backend.app.api.api:app --reload
+
+
+Acceder a la documentación interactiva de la API:
+
 http://127.0.0.1:8000/docs
 
-Para generar datos para prubeas recomiendo:
+
+Esta interfaz permite probar los endpoints sin necesidad de ejecutar el frontend.
+
+Ejecución del frontend
+
+Acceder al directorio del frontend:
+
+cd frontend
+
+
+Instalar las dependencias:
+
+npm install
+npm install bootstrap
+npm install react-datepicker date-fns
+
+
+Iniciar el entorno de desarrollo:
+
+npm run dev
+
+
+Acceder a la aplicación desde el navegador:
+
+http://localhost:5173
+
+Vistas disponibles
+
+Usuario
+
+http://localhost:5174/
+
+
+Administrador / Predio
+
+http://localhost:5174/predio
+
+Datos de prueba
+
+Para la generación de datos de prueba se recomienda utilizar herramientas de generación sintética, como:
+
 https://mostly.ai/
 
-## Vistas del frontend
-Usuario:
- http://localhost:5174/
-Administrador:
- http://localhost:5174/predio
+Documentación adicional
+
+La carpeta docs/ contiene documentación complementaria del proyecto:
+
+Modelo entidad–relación
+
+Diagrama de clases
+
+Diagrama de casos de uso
+
+Plan de trabajo
+
+Estado del proyecto
+
+Proyecto funcional ejecutado en entorno local, desarrollado con fines académicos y de demostración técnica.
